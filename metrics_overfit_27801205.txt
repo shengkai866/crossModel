@@ -1,0 +1,5 @@
+ablation         n      EM contains    ANLS    loss  d_loss
+none           256  0.9023   0.9023  0.9695  0.0039       -
+swap_image     256  0.0625   0.0742  0.1096  2.0405 +2.0366
+top-10 predictions [none]: [('12', 4), ('7', 4), ('4', 4), ('8', 3), ('3', 3), ('18', 3), ('2', 3), ('49', 2), ('10:45 am est', 2), ('page 3', 2)]
+top-10 predictions [swap_image]: [('4', 16), ('10:45 am est', 7), ('14069', 6), ('12', 5), ('23', 5), ('2', 4), ('10:30', 4), ('49', 3), ('10', 3), ('american medical association', 3)]

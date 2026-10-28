@@ -1,0 +1,34 @@
+# Minimal runtime deps for `ocr_to_qwen/` (DeepSeek-OCR2 → Qwen dual-projector).
+#
+# Notes:
+# - DeepSeek-OCR2 remote code is sensitive to `transformers` API changes; pin a compatible version.
+# - `torch` must match your CUDA driver/toolkit. We intentionally do NOT pin it here.
+#   Install torch separately (e.g. via the official PyTorch wheel/conda channel for your CUDA).
+
+# DeepSeek-OCR2 + Qwen2.5:
+# - Keep a modern transformers that supports Qwen2/Qwen2.5 tokenizers/classes.
+# - `ocr_to_qwen/*` scripts include runtime shims for Llama attention API differences
+#   expected by DeepSeek-OCR2 remote code.
+transformers==4.46.3
+tokenizers==0.20.3
+huggingface_hub>=0.19.0
+safetensors>=0.4.3
+sentencepiece>=0.2.0
+
+torch
+torchvision
+
+accelerate>=0.30.0
+datasets>=2.20.0
+einops>=0.7.0
+pillow>=10.0.0
+tqdm>=4.66.0
+
+# DeepSeek-OCR2 remote-code deps
+addict>=2.4.0
+
+# Optional (quality of life / logging)
+wandb>=0.16.0
+
+# Optional speedups (install only if your system supports it)
+# flash-attn>=2.6.0

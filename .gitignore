@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Secrets: never commit keys/tokens (W&B, HF, ...); export them from your shell profile instead
+.env
+.env.*
+*.env.sh
+.netrc
+*.pem
+*.key
+
+# Run outputs (SLURM logs, test-case runs, experiment trackers)
+logs/
+test_case_runs/
+wandb/
+outputs/
+results/
+*.log
+*.out
+*.err
+gpu_mem-*.csv
+
+# Checkpoints / weights (live on /scratch, not in git)
+checkpoints/
+checkpoint-*/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+
+# Datasets, transcripts and images (live in ../ocr_data, not in git)
+*.jsonl
+!test_cases.example.jsonl
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+*.png
+*.jpg
+*.jpeg
+
+# Editors / tools
+.vscode/
+.idea/
+.cursor/
+.claude/
+.DS_Store

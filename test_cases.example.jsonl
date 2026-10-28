@@ -1,0 +1,3 @@
+{"id":"case_001","question":"What is the invoice number?","image_url":"https://example.com/doc1.png"}
+{"id":"case_002","question":"What is the total amount?","image_path":"/abs/path/to/local_image.png"}
+

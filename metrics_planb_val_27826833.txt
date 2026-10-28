@@ -1,0 +1,3 @@
+ablation         n      EM contains    ANLS    loss  d_loss
+none          5349  0.0568   0.0652  0.1018  2.2802       -
+top-10 predictions [none]: [('10', 277), ('1', 156), ('2', 83), ('dr. robert e. shank', 76), ('the nutrition foundation, inc.', 63), ('102', 56), ('1.0', 44), ('new york', 37), ('dr. william j. darby', 34), ('nutrition', 32)]

@@ -1,0 +1,5 @@
+ablation         n      EM contains    ANLS    loss  d_loss
+none           256  0.9258   0.9258  0.9808  0.0024       -
+swap_image     256  0.7891   0.8008  0.8676  0.2245 +0.2221
+top-10 predictions [none]: [('william j. darby', 2), ('5', 2), ('r. j. reynolds tobacco company', 2), ('t. king', 2), ('32', 2), ('10', 2), ('$ 63,806.12', 1), ('january 26, 1978', 1), ('march 17, 2000', 1), ('disclosure statement', 1)]
+top-10 predictions [swap_image]: [('william j. darby', 2), ('5', 2), ('grower-gw joint research committee, inc.', 2), ('r. j. reynolds tobacco company', 2), ('city water', 2), ('t. king', 2), ('43', 2), ('10', 2), ('$ 63,806.12', 1), ('january 26, 1978', 1)]

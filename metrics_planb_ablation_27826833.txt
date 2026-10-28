@@ -1,0 +1,9 @@
+ablation         n      EM contains    ANLS    loss  d_loss
+none           500  0.0500   0.0520  0.0945  2.3119       -
+swap_image     500  0.0280   0.0320  0.0637  2.7667 +0.4548
+no_visual      500  0.0220   0.0500  0.0342  2.9511 +0.6392
+no_text        500  0.0060   0.0120  0.0298  4.5404 +2.2285
+top-10 predictions [none]: [('10', 22), ('1', 10), ('dr. robert e. shank', 6), ('vst industries limited', 4), ('3', 4), ('2', 4), ('2013', 4), ('itc', 4), ('eclipse', 4), ('new york', 3)]
+top-10 predictions [swap_image]: [('10', 20), ('1', 16), ('2', 12), ('the nutrition foundation, inc.', 9), ('dr. robert e. shank', 8), ('dr. william j. darby', 6), ('10%', 6), ('william j. darby', 6), ('1987', 5), ('102', 5)]
+top-10 predictions [no_visual]: [('10', 14), ('2013', 11), ('1', 8), ('the president', 4), ('2013-4', 4), ('102', 3), ('10:35 a.m.', 2), ('1970', 2), ('10,564', 2), ('yippee', 2)]
+top-10 predictions [no_text]: [('1', 45), ('10', 35), ('10%', 13), ('1980', 9), ('1987', 8), ('1960', 7), ('12/30', 7), ('3m', 6), ('10/23', 6), ('ellen', 6)]

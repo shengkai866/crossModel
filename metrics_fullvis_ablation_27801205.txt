@@ -1,0 +1,9 @@
+ablation         n      EM contains    ANLS    loss  d_loss
+none           500  0.0500   0.0540  0.0917  2.4658       -
+swap_image     500  0.0300   0.0320  0.0606  2.7872 +0.3213
+no_visual      500  0.0340   0.0360  0.0743  2.7191 +0.2533
+no_text        500  0.0060   0.0180  0.0223  3.9267 +1.4608
+top-10 predictions [none]: [('10', 15), ('dr. robert e. shank', 8), ('1', 8), ('2', 7), ('itc', 5), ('10%', 5), ('10.2', 4), ('vst industries limited', 4), ('3', 4), ('2013', 4)]
+top-10 predictions [swap_image]: [('10', 25), ('1', 16), ('dr. robert e. shank', 11), ('2', 9), ('10%', 6), ('the nutrition foundation, inc.', 6), ('dr. robert shank', 5), ('10.5', 4), ('winston', 4), ('1987', 4)]
+top-10 predictions [no_visual]: [('10', 36), ('1', 16), ('the coca-cola company', 9), ('10%', 9), ('2013', 6), ('102', 5), ('dr. robert e. shank', 5), ('10:35 a.m.', 4), ('12/30', 4), ('1974', 4)]
+top-10 predictions [no_text]: [('10', 35), ('1.0', 27), ('1', 23), ('1980', 13), ('1980s', 10), ('2013', 8), ('10%', 5), ('10.5%', 4), ('1970', 4), ('1,025', 3)]

@@ -1,0 +1,5 @@
+variant        train_loss val_loss swap_loss  d_swap     EM   ANLS swap_ANLS
+keyv_prefill       2.2724   2.5481    2.6422 +0.0940  0.020  0.049     0.045
+
+train_loss = mean step loss over the last 20% of updates; d_swap = paired val loss(swap_image) - loss(none):
+larger d_swap = the model relies more on the actual image.
