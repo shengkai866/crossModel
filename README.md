@@ -1,15 +1,15 @@
-# DeepSeek-OCR2 → Qwen2.5-14B 双 Projector 训练代码（全新实现）
+# DeepSeek-OCR2 → Qwen2.5-14B Dual-Projector Training Code (New Implementation)
 
-本目录下是一套**全新的**训练/推理脚本，用于实现 `ocr_to_qwen.md` 中描述的：
+This directory contains a **new** set of training/inference scripts that implement the setup described in `ocr_to_qwen.md`:
 
-- **Teacher / Sharer / Source**：DeepSeek-OCR2（视觉 + 文本 KV-cache）
-- **Base / Receiver / Target**：Qwen2.5-14B（最终生成 response）
-- **只训练**：Visual Projector + Text Projector（以及各自的 resampler/gates/dynamic weights）
-- **冻结**：DeepSeek-OCR2 与 Qwen2.5-14B
-- **Final KV** 拼接顺序固定为：`[visual_prefix_kv ; text_fused_kv]`
-- **Loss** 只计算 `target_response`（不在 prompt/visual prefix 上计算）
+- **Teacher / Sharer / Source**: DeepSeek-OCR2 (visual + text KV-cache)
+- **Base / Receiver / Target**: Qwen2.5-14B (generates the final response)
+- **Trained only**: Visual Projector + Text Projector (plus their resamplers / gates / dynamic weights)
+- **Frozen**: DeepSeek-OCR2 and Qwen2.5-14B
+- **Final KV** concatenation order is fixed as: `[visual_prefix_kv ; text_fused_kv]`
+- **Loss** is computed only on `target_response` (not on the prompt / visual prefix)
 
-## 目录结构
+## Directory Structure
 
 ```text
 ocr_to_qwen/
@@ -26,17 +26,17 @@ ocr_to_qwen/
   infer_dual_projector.py
 ```
 
-## 数据格式（最小约定）
+## Data Format (Minimal Convention)
 
-训练脚本读取一个 JSONL 文件，每行一个样本：
+The training script reads a JSONL file with one sample per line:
 
 ```json
-{"image_path": "/abs/or/rel/path.jpg", "user_prompt": "图片中表格的总金额是多少？", "target_response": "总金额为 1234.56 元。"}
+{"image_path": "/abs/or/rel/path.jpg", "user_prompt": "What is the total amount in the table in the image?", "target_response": "The total amount is 1234.56."}
 ```
 
-你也可以在 JSON 里提供 `id` 字段用于追踪（可选）。
+You can optionally include an `id` field in each JSON line for tracking.
 
-## 运行训练
+## Training
 
 ```bash
 python ocr_to_qwen/train_dual_projector.py \
@@ -45,7 +45,7 @@ python ocr_to_qwen/train_dual_projector.py \
   --output_dir checkpoints/ocr2_to_qwen25_14b_dual_projector
 ```
 
-## 运行推理（单样本）
+## Inference (Single Sample)
 
 ```bash
 python ocr_to_qwen/infer_dual_projector.py \
@@ -55,11 +55,11 @@ python ocr_to_qwen/infer_dual_projector.py \
   --user_prompt "<|grounding|>Convert the document to markdown."
 ```
 
-## 准备/下载测试用例图片（test cases）
+## Preparing / Downloading Test-Case Images
 
-你可以把测试问题与图片地址写成 JSONL，然后一键把图片下载到本地，并输出一份 Markdown 报告。
+You can write test questions and image URLs into a JSONL file, then download all images locally in one step and produce a Markdown report.
 
-### A) 从 HuggingFace 的 DocVQA test split 抽取
+### A) Sample from the HuggingFace DocVQA test split
 
 ```bash
 python ocr_to_qwen/run_test_cases.py \
@@ -72,9 +72,9 @@ python ocr_to_qwen/run_test_cases.py \
   --out_report_md local/test_cases.report.md
 ```
 
-### B) 用你自己写的 JSONL
+### B) Use your own JSONL
 
-参考 `ocr_to_qwen/test_cases.example.jsonl`：
+See `ocr_to_qwen/test_cases.example.jsonl`:
 
 ```bash
 python ocr_to_qwen/run_test_cases.py \
@@ -84,8 +84,7 @@ python ocr_to_qwen/run_test_cases.py \
   --out_report_md local/test_cases.report.md
 ```
 
-## 备注
+## Notes
 
-- 这套代码**不修改**仓库中任何已有脚本/模块；仅在 `ocr_to_qwen/` 下新增文件。
-- DeepSeek-OCR2 的 image 预处理与 `images_seq_mask/images_spatial_crop` 构造逻辑，复用了其 `modeling_deepseekocr2.py` 中 `infer` 部分的等价实现思路（但这里是重新写的实现）。
-
+- This code **does not modify** any existing scripts/modules in the repository; it only adds new files under `ocr_to_qwen/`.
+- The DeepSeek-OCR2 image preprocessing and the construction of `images_seq_mask` / `images_spatial_crop` follow the same approach as the `infer` part of its `modeling_deepseekocr2.py` (but are reimplemented here).
