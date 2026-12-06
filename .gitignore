@@ -43,6 +43,7 @@ checkpoint-*/
 *.tar.gz
 *.zip
 *.png
+!figures/**/*.png
 *.jpg
 *.jpeg
 
